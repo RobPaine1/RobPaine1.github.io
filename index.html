@@ -8,283 +8,20 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://robpaine1.github.io/">
 <meta property="og:title" content="Hi, I'm Rob Paine.">
-<meta property="og:description" content="My work with 80,000 Hours and Effective Altruism community building, and how to get in touch.">
+<meta property="og:description" content="Rob Paine's personal website: my work with 80,000 Hours and Effective Altruism community building, and how to get in touch.">
 <meta property="og:image" content="https://robpaine1.github.io/rob.jpg">
 <meta name="twitter:card" content="summary">
-<style>
-  /* One centered column that scrolls, at every window size */
-  body {
-    max-width: 46rem;
-    margin: 0 auto;
-    padding: 0 20px 2rem;
-    line-height: 1.5;
-  }
-  main > section {
-    margin-top: 4rem;
-  }
-  h2 {
-    margin: 0 0 1rem;
-  }
-  li {
-    margin: 0.3em 0;
-  }
-  /* Resource recommendations: a small preview image beside each link */
-  .resources {
-    list-style: none;
-    padding-left: 0;
-  }
-  .resources li {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin: 0.75rem 0;
-  }
-  .resources .thumb {
-    flex: none;
-  }
-  .resources img {
-    display: block;
-    width: 7.5rem;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border-radius: 4px;
-    outline: 1px solid rgba(0, 0, 0, 0.12);
-    outline-offset: -1px;
-  }
-  /* Keep the photo and main greeting centered */
-  #top {
-    margin-top: 2.5rem;
-    text-align: center;
-  }
-  #top img {
-    max-width: 100%;
-    height: auto;
-  }
-  #top p {
-    max-width: 30rem;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  #wombat-zone {
-    --wombat-w: 220px;
-    --hop: 35px;
-    position: relative;
-    height: 200px;
-    margin-top: 60px;
-  }
-  #wombat-roam {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    animation: roam 14s linear infinite;
-  }
-  /* The flip lives on its own wrapper so the hover card above never mirrors */
-  #wombat-flip {
-    animation: face 14s linear infinite;
-  }
-  #wombat-flip img {
-    display: block;
-    width: var(--wombat-w);
-    height: auto;
-    animation: hop 0.5s ease-in-out infinite;
-  }
-  /* Hovering the wombat (or its card) freezes everything mid-hop */
-  #wombat-roam:hover,
-  #wombat-roam:hover #wombat-flip,
-  #wombat-roam:hover img {
-    animation-play-state: paused;
-  }
-  @keyframes roam {
-    0%   { left: 0; }
-    50%  { left: calc(100% - var(--wombat-w)); }
-    100% { left: 0; }
-  }
-  /* The wombat faces left, so flip it when it travels right */
-  @keyframes face {
-    0%, 49.9% { transform: scaleX(-1); }
-    50%, 100% { transform: scaleX(1); }
-  }
-  @keyframes hop {
-    0%, 100% { transform: translateY(0); }
-    50%      { transform: translateY(calc(-1 * var(--hop))); }
-  }
-  /* Wikipedia preview card, hidden until the wombat is hovered.
-     The transparent padding-bottom bridges the gap so the mouse can
-     travel from wombat to card without the card vanishing.
-     It must be display: none while hidden: the card is wider than the
-     wombat, so a merely invisible card adds a horizontal scrollbar
-     whenever the wombat nears the right edge. */
-  #wombat-card {
-    display: none;
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    padding-bottom: 10px;
-    z-index: 10;
-  }
-  #wombat-roam:hover #wombat-card {
-    display: block;
-    animation: card-in 0.15s;
-  }
-  @keyframes card-in {
-    from { opacity: 0; }
-  }
-  #wombat-card-inner {
-    width: 300px;
-    background: #fff;
-    border: 1px solid #a2a9b1;
-    border-radius: 8px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-    padding: 12px 14px;
-    font-size: 14px;
-    line-height: 1.4;
-  }
-  #wombat-card-inner img {
-    float: right;
-    width: 90px;
-    border-radius: 4px;
-    margin: 0 0 6px 10px;
-  }
-  #wombat-card-inner p {
-    margin: 6px 0;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    #wombat-roam, #wombat-flip, #wombat-flip img { animation: none; }
-  }
-  /* Contact list: each service's logo replaces the bullet */
-  #contact-list {
-    list-style: none;
-    padding-left: 0;
-  }
-  #contact-list li {
-    margin: 0.5em 0;
-  }
-  .contact-icon {
-    width: 1.125em;
-    height: 1.125em;
-    vertical-align: -0.19em;
-    margin-right: 0.44em;
-  }
-  .section-photo {
-    display: block;
-    width: 100%;
-    max-width: 24rem;
-    height: auto;
-  }
-  .split-photo {
-    margin-bottom: 1rem;
-  }
-  .split-text > :first-child {
-    margin-top: 0;
-  }
-  #long-hair {
-    margin: 1.5rem 0 0;
-  }
-  #long-hair figcaption {
-    font-style: italic;
-    margin-top: 0.3em;
-  }
-  #feedback {
-    text-align: center;
-  }
-  /* Section links. On phones and narrow windows they are a centered row
-     under the intro; on wide windows they become a fixed sidebar in the
-     empty space left of the column (see the 1280px rule below). */
-  html {
-    scroll-behavior: smooth;
-  }
-  main > section {
-    scroll-margin-top: 1.5rem;
-  }
-  #page-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.4rem 1.25rem;
-    margin-top: 2rem;
-  }
-  #page-nav a {
-    text-decoration: none;
-  }
-  #page-nav a:hover {
-    text-decoration: underline;
-  }
-  #page-nav a[href="#top"] {
-    display: none;
-  }
-  @media (min-width: 1280px) {
-    #page-nav {
-      position: fixed;
-      top: 50%;
-      left: max(1.25rem, calc(50% - 23rem - 11.5rem));
-      transform: translateY(-50%);
-      width: 9rem;
-      flex-direction: column;
-      flex-wrap: nowrap;
-      gap: 0;
-      margin: 0;
-      font-size: 0.9rem;
-      border-left: 2px solid #ddd;
-    }
-    #page-nav a,
-    #page-nav a[href="#top"] {
-      display: block;
-      padding: 0.3rem 0 0.3rem 0.9rem;
-      margin-left: -2px;
-      border-left: 2px solid transparent;
-      color: #555;
-    }
-    #page-nav a:hover {
-      color: #000;
-      text-decoration: none;
-    }
-    #page-nav a.current {
-      color: #000;
-      font-weight: bold;
-      border-left-color: #000;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-  }
-  /* Wider windows: each section's photo sits beside its text, alternating
-     sides down the page. On phones the photo stacks under the heading. */
-  @media (min-width: 700px) {
-    html {
-      font-size: 18px;
-    }
-    .split {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 16rem;
-      column-gap: 2.5rem;
-      align-items: start;
-    }
-    .split > .split-text {
-      grid-column: 1;
-      grid-row: 1;
-    }
-    .split > .split-photo {
-      grid-column: 2;
-      grid-row: 1;
-      margin: 0.3rem 0 0;
-    }
-    .split.photo-left {
-      grid-template-columns: 16rem minmax(0, 1fr);
-    }
-    .split.photo-left > .split-text { grid-column: 2; }
-    .split.photo-left > .split-photo { grid-column: 1; }
-    #contact .split {
-      grid-template-columns: minmax(0, 1fr) 13rem;
-    }
-    #contact .split > #long-hair {
-      margin-top: 0.3rem;
-    }
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<nav id="page-nav" aria-label="Site">
+  <a href="./" class="current" aria-current="page">Home</a>
+  <a href="ai-safety/">AI Safety</a>
+  <a href="effective-altruism/">Effective Altruism</a>
+  <a href="animals/">Animals</a>
+  <a href="#contact">Contact</a>
+</nav>
 
 <main>
 
@@ -294,70 +31,14 @@
 <h1>Hi, I'm Rob.</h1>
 <p>I work at <a href="https://80000hours.org">80,000 Hours</a>, where I help people find roles to make the world safer from the serious and urgent risks of advanced AI.</p>
 <p>There's a lot to do! Check out the <a href="https://jobs.80000hours.org/">80k job board</a>.</p>
+<p><a class="cta" href="https://calendly.com/robdpaine/1-1-meeting-1">Book a 1:1 with me</a></p>
 </section>
 
-<nav id="page-nav" aria-label="Sections">
-  <a href="#top">Top</a>
-  <a href="#ai-safety">AI Safety</a>
-  <a href="#ea">Effective Altruism</a>
-  <a href="#animals">Animals</a>
-  <a href="#contact">Contact</a>
-  <a href="#feedback">Feedback</a>
-</nav>
-
-<section id="ai-safety">
-<h2>AI Safety:</h2>
-<div class="split photo-left">
-<img class="section-photo split-photo" src="rob-80k-table.webp" alt="Me at the 80,000 Hours table at a conference" width="800" height="1067">
-<div class="split-text">
-<p>I work in AI safety fieldbuilding, because I truly believe that the stakes for AI are existential. I think it is still an underappreciated fact that:</p>
-<ol>
-  <li>AI companies do not know how to stop their current AI models from going rogue (see: <a href="https://www.youtube.com/watch?v=xFYUo0ZmK-A">the Hugging Face incident</a>)</li>
-  <li>AI companies are spending hundreds of billions of dollars to make those same models more capable. They are attempting to automate AI research (recursive self improvement) and are praying that somewhere along the way they will figure out how to stop the models from going rogue.</li>
-</ol>
-<p>I think this is very uncool of them. If it is possible to make AI systems that are smarter than humans in every way, we should not create them unless there is broad scientific consensus they will be safe.</p>
-</div>
-</div>
-<p>Here are some of my favorite resources on AI Safety:</p>
-<ul class="resources">
-  <li><a class="thumb" href="https://www.youtube.com/watch?v=xFYUo0ZmK-A" tabindex="-1" aria-hidden="true"><img src="thumbs/yt-ai.webp" alt="" width="320" height="180" loading="lazy"></a><span><a href="https://www.youtube.com/watch?v=xFYUo0ZmK-A">This might be the worst AI warning we get.</a> by AI In Context</span></li>
-  <li><a class="thumb" href="https://www.youtube.com/watch?v=9U-FdOWTxPw" tabindex="-1" aria-hidden="true"><img src="thumbs/yt-unplug.webp" alt="" width="320" height="180" loading="lazy"></a><span><a href="https://www.youtube.com/watch?v=9U-FdOWTxPw">Unfortunately, We Can&rsquo;t Just Unplug It</a> by Nate Soares</span></li>
-  <li><a class="thumb" href="https://80000hours.org/problem-profiles/artificial-intelligence" tabindex="-1" aria-hidden="true"><img src="thumbs/80k-ai.webp" alt="" width="320" height="180" loading="lazy"></a><span><a href="https://80000hours.org/problem-profiles/artificial-intelligence">Why AI risks are the world&rsquo;s most pressing problems</a> from 80,000 Hours</span></li>
+<ul id="topics">
+  <li><a href="ai-safety/"><img src="rob-80k-table.webp" alt="" width="800" height="1067">AI Safety</a></li>
+  <li><a href="effective-altruism/"><img src="ea-table.webp" alt="" width="760" height="757">Effective Altruism</a></li>
+  <li><a href="animals/"><img src="rob-and-dog.webp" alt="" width="900" height="675">Animals</a></li>
 </ul>
-</section>
-
-<section id="ea">
-<h2>Effective Altruism:</h2>
-<div class="split">
-<img class="section-photo split-photo" src="ea-table.webp" alt="Me at the Effective Altruism table at UT Austin" width="760" height="757">
-<div class="split-text">
-<p>I'm quite involved in the Effective Altruism community. I co-organized <a href="https://www.eautexas.org/">UT Austin's Effective Altruism group</a> for two years and I briefly worked for <a href="https://www.nest-ea.org/">NEST</a> (The Network for EA Support and Training).</p>
-<p>For me the central question of Effective Altruism is: How can we impartially do the most good with the resources we've got? Because that decision matters for those we help. <a href="https://www.worldhappiness.report/ed/2025/giving-to-others-how-to-convert-your-money-into-greater-happiness-for-others/#distribution-of-cost-effectiveness">Sometimes by a factor of 100!</a></p>
-</div>
-</div>
-<p>Here are some of my favorite resources about Effective Altruism:</p>
-<ul class="resources">
-  <li><a class="thumb" href="https://blog.andymasley.com/p/what-i-get-out-of-effective-altruism" tabindex="-1" aria-hidden="true"><img src="thumbs/masley.webp" alt="" width="320" height="180" loading="lazy"></a><span><a href="https://blog.andymasley.com/p/what-i-get-out-of-effective-altruism">What I get out of effective altruism</a> by Andy Masley</span></li>
-  <li><a class="thumb" href="https://www.youtube.com/watch?v=VNbIKtGMoaA" tabindex="-1" aria-hidden="true"><img src="thumbs/yt-shrimp.webp" alt="" width="320" height="180" loading="lazy"></a><span><a href="https://www.youtube.com/watch?v=VNbIKtGMoaA">Charity for Shrimps?</a> Ronny Chieng on The Daily Show</span></li>
-  <li><a class="thumb" href="https://www.effectivealtruism.org/articles/introduction-to-effective-altruism" tabindex="-1" aria-hidden="true"><img src="thumbs/ea-intro.webp" alt="" width="320" height="180" loading="lazy"></a><span><a href="https://www.effectivealtruism.org/articles/introduction-to-effective-altruism">Introduction to Effective Altruism</a> from effectivealtruism.org</span></li>
-</ul>
-</section>
-
-<section id="animals">
-<h2>Animals:</h2>
-<div class="split photo-left">
-<img class="section-photo split-photo" src="rob-and-dog.webp" alt="Me and my parents' dog" width="900" height="675">
-<div class="split-text">
-<p>I like animals and I think animal cruelty is bad, including inhumane practices on factory farms. This is why I'm vegan and why I believe modern animal farming is a moral catastrophe. Billions of chickens live in cages smaller than a sheet of paper (if you're viewing this on a laptop, that's roughly the size of your screen).</p>
-</div>
-</div>
-<p>Here are some of my favorite resources about factory farming:</p>
-<ul class="resources">
-  <li><a class="thumb" href="https://www.youtube.com/watch?v=dvLnIecUNL8" tabindex="-1" aria-hidden="true"><img src="thumbs/yt-ted.webp" alt="" width="320" height="180" loading="lazy"></a><span><a href="https://www.youtube.com/watch?v=dvLnIecUNL8">How to End Factory Farming</a>, a TED talk by Lewis Bollard</span></li>
-  <li><a class="thumb" href="https://80000hours.org/problem-profiles/factory-farming/#factory-farming-future" tabindex="-1" aria-hidden="true"><img src="thumbs/80k-ff.webp" alt="" width="320" height="180" loading="lazy"></a><span><a href="https://80000hours.org/problem-profiles/factory-farming/#factory-farming-future">Factory farming</a> problem profile from 80,000 Hours</span></li>
-  <li><a class="thumb" href="https://wonderandaporia.substack.com/p/a-dialogue-on-ethical-veganism" tabindex="-1" aria-hidden="true"><img src="thumbs/martians.webp" alt="" width="320" height="180" loading="lazy"></a><span><a href="https://wonderandaporia.substack.com/p/a-dialogue-on-ethical-veganism">Two Martians Crawl Into a Bar</a> by Silas Abrahamsen</span></li>
-</ul>
-</section>
 
 <section id="contact">
 <h2>Ways to Get Into Contact With Me:</h2>
@@ -432,34 +113,6 @@
     else if (rect.right > window.innerWidth - 8) shift = window.innerWidth - 8 - rect.right;
     if (shift) card.style.transform = 'translateX(calc(-50% + ' + shift + 'px))';
   });
-})();
-</script>
-
-<script>
-// Highlight the sidebar link for the section currently being read
-(function () {
-  var links = [].slice.call(document.querySelectorAll('#page-nav a'));
-  var sections = links.map(function (a) {
-    return document.getElementById(a.getAttribute('href').slice(1));
-  });
-  function update() {
-    var line = 120, current = 0;
-    sections.forEach(function (sec, i) {
-      if (sec.getBoundingClientRect().top <= line) current = i;
-    });
-    // At the very bottom the last section may be too short to reach the line
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
-      current = sections.length - 1;
-    }
-    links.forEach(function (a, i) {
-      a.classList.toggle('current', i === current);
-      if (i === current) a.setAttribute('aria-current', 'true');
-      else a.removeAttribute('aria-current');
-    });
-  }
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
 })();
 </script>
 
