@@ -1,0 +1,323 @@
+/* One centered column that scrolls, at every window size */
+body {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 20px 2rem;
+  line-height: 1.5;
+}
+main > section {
+  margin-top: 4rem;
+  scroll-margin-top: 1.5rem;
+}
+h2 {
+  margin: 0 0 1rem;
+}
+li {
+  margin: 0.3em 0;
+}
+/* Resource recommendations: a small preview image beside each link */
+.resources {
+  list-style: none;
+  padding-left: 0;
+}
+.resources li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.75rem 0;
+}
+.resources .thumb {
+  flex: none;
+}
+.resources img {
+  display: block;
+  width: 7.5rem;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 4px;
+  outline: 1px solid rgba(0, 0, 0, 0.12);
+  outline-offset: -1px;
+}
+/* Keep the photo and main greeting centered */
+#top {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+#top img {
+  max-width: 100%;
+  height: auto;
+}
+#top p {
+  max-width: 30rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+#wombat-zone {
+  --wombat-w: 220px;
+  --hop: 35px;
+  position: relative;
+  height: 200px;
+  margin-top: 60px;
+}
+#wombat-roam {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  animation: roam 14s linear infinite;
+}
+/* The flip lives on its own wrapper so the hover card above never mirrors */
+#wombat-flip {
+  animation: face 14s linear infinite;
+}
+#wombat-flip img {
+  display: block;
+  width: var(--wombat-w);
+  height: auto;
+  animation: hop 0.5s ease-in-out infinite;
+}
+/* Hovering the wombat (or its card) freezes everything mid-hop */
+#wombat-roam:hover,
+#wombat-roam:hover #wombat-flip,
+#wombat-roam:hover img {
+  animation-play-state: paused;
+}
+@keyframes roam {
+  0%   { left: 0; }
+  50%  { left: calc(100% - var(--wombat-w)); }
+  100% { left: 0; }
+}
+/* The wombat faces left, so flip it when it travels right */
+@keyframes face {
+  0%, 49.9% { transform: scaleX(-1); }
+  50%, 100% { transform: scaleX(1); }
+}
+@keyframes hop {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(calc(-1 * var(--hop))); }
+}
+/* Wikipedia preview card, hidden until the wombat is hovered.
+   The transparent padding-bottom bridges the gap so the mouse can
+   travel from wombat to card without the card vanishing.
+   It must be display: none while hidden: the card is wider than the
+   wombat, so a merely invisible card adds a horizontal scrollbar
+   whenever the wombat nears the right edge. */
+#wombat-card {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-bottom: 10px;
+  z-index: 10;
+}
+#wombat-roam:hover #wombat-card {
+  display: block;
+  animation: card-in 0.15s;
+}
+@keyframes card-in {
+  from { opacity: 0; }
+}
+#wombat-card-inner {
+  width: 300px;
+  background: #fff;
+  border: 1px solid #a2a9b1;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#wombat-card-inner img {
+  float: right;
+  width: 90px;
+  border-radius: 4px;
+  margin: 0 0 6px 10px;
+}
+#wombat-card-inner p {
+  margin: 6px 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  #wombat-roam, #wombat-flip, #wombat-flip img { animation: none; }
+}
+/* Contact list: each service's logo replaces the bullet */
+#contact-list {
+  list-style: none;
+  padding-left: 0;
+}
+#contact-list li {
+  margin: 0.5em 0;
+}
+.contact-icon {
+  width: 1.125em;
+  height: 1.125em;
+  vertical-align: -0.19em;
+  margin-right: 0.44em;
+}
+.section-photo {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+}
+.split-photo {
+  margin-bottom: 1rem;
+}
+.split-text > :first-child {
+  margin-top: 0;
+}
+#long-hair {
+  margin: 1.5rem 0 0;
+}
+#long-hair figcaption {
+  font-style: italic;
+  margin-top: 0.3em;
+}
+#feedback {
+  text-align: center;
+}
+/* Site navigation. On phones and narrow windows it is a centered row at
+   the top of the page; on wide windows it becomes a fixed sidebar in the
+   empty space left of the column (see the 1280px rule below). */
+html {
+  scroll-behavior: smooth;
+}
+#page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.25rem;
+  margin-top: 1.25rem;
+}
+#page-nav a {
+  text-decoration: none;
+}
+#page-nav a:hover {
+  text-decoration: underline;
+}
+#page-nav a.current {
+  color: #000;
+  font-weight: bold;
+}
+@media (min-width: 1280px) {
+  #page-nav {
+    position: fixed;
+    top: 50%;
+    left: max(1.25rem, calc(50% - 23rem - 11.5rem));
+    transform: translateY(-50%);
+    width: 9rem;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    margin: 0;
+    font-size: 0.9rem;
+    border-left: 2px solid #ddd;
+  }
+  #page-nav a {
+    display: block;
+    padding: 0.3rem 0 0.3rem 0.9rem;
+    margin-left: -2px;
+    border-left: 2px solid transparent;
+    color: #555;
+  }
+  #page-nav a:hover {
+    color: #000;
+    text-decoration: none;
+  }
+  #page-nav a.current {
+    border-left-color: #000;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+/* Home page: the button under the intro, and one photo tile per topic */
+.cta {
+  display: inline-block;
+  padding: 0.45rem 1.2rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  text-decoration: none;
+}
+.cta:hover {
+  text-decoration: underline;
+}
+#topics {
+  list-style: none;
+  padding: 0;
+  margin: 3rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  text-align: center;
+}
+#topics li {
+  margin: 0;
+}
+#topics a {
+  display: block;
+  font-weight: bold;
+  line-height: 1.3;
+}
+#topics img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 0.6rem;
+}
+/* Topic pages */
+article {
+  margin-top: 2.5rem;
+}
+article h1 {
+  margin: 0 0 1.25rem;
+  line-height: 1.2;
+}
+.page-foot {
+  margin-top: 3rem;
+}
+.page-foot a {
+  text-decoration: none;
+}
+.page-foot a:hover {
+  text-decoration: underline;
+}
+/* Wider windows: each section's photo sits beside its text, alternating
+   sides down the page. On phones the photo stacks under the heading. */
+@media (min-width: 700px) {
+  html {
+    font-size: 18px;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+  .split > .split-text {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .split > .split-photo {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0.3rem 0 0;
+  }
+  .split.photo-left {
+    grid-template-columns: 16rem minmax(0, 1fr);
+  }
+  .split.photo-left > .split-text { grid-column: 2; }
+  .split.photo-left > .split-photo { grid-column: 1; }
+  #topics {
+    gap: 1.5rem;
+  }
+  #contact .split {
+    grid-template-columns: minmax(0, 1fr) 13rem;
+  }
+  #contact .split > #long-hair {
+    margin-top: 0.3rem;
+  }
+}
